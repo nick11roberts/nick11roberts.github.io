@@ -29,18 +29,30 @@ layout: default
       
       {% if page.authors %}
         <span class="post-authors">
-          {% for author_key in page.authors %}
-            {% assign author = site.data.authors[author_key] %}
-            {% if author %}
+          {% for entry in page.authors %}
+            {% if entry.name %}
+              <span class="post-author-details">
+                {% if entry.url %}<a href="{{ entry.url }}">{{ entry.name }}</a>{% else %}{{ entry.name }}{% endif %}{% if entry.marker %}<sup>{{ entry.marker }}</sup>{% endif %}
+                {% if entry.email %}
+                  <a class="author-email" href="mailto:{{ entry.email }}">{{ entry.email }}</a>
+                {% endif %}
+              </span>
+            {% elsif site.data.authors[entry] %}
+              {% assign author = site.data.authors[entry] %}
               <a href="mailto:{{ author.email }}">{{ author.name }}</a>{% unless forloop.last %}, {% endunless %}
             {% endif %}
           {% endfor %}
         </span>
         <br/>
+        {% if page.author_note %}{{ page.author_note }}<br/>{% endif %}
       {% endif %}
 
       <span class="post-date">
-        {{ page.date | date: "%-d %b %Y" | upcase }}
+        {% if page.date_format %}
+          {{ page.date | date: page.date_format }}
+        {% else %}
+          {{ page.date | date: "%-d %b %Y" | upcase }}
+        {% endif %}
       </span>
 
       <br/>

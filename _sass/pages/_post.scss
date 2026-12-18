@@ -65,6 +65,22 @@ section.post {
   font-size: 0.9rem;
   font-weight: normal;
   font-family: $font-family-mondwest;
+  .post-author-details {
+    display: inline-block;
+    vertical-align: top;
+    margin-bottom: 0.5em;
+    width: 100%;
+    @include media-query($small-screen) {
+      width: auto;
+      margin-right: 1.5em;
+    }
+    .author-email {
+      display: block;
+      overflow-wrap: anywhere;
+      font-family: $font-family-base;
+      font-size: 1rem;
+    }
+  }
 	.post-date {
 		color: $secondary;
 	}
@@ -94,6 +110,47 @@ a.read-more {
 }
 
 // Post content
+
+.blog-post-content {
+  .article-outline summary {
+    display: list-item;
+    cursor: pointer;
+    font-family: $font-family-mondwest;
+    color: $primary;
+  }
+  .essay-takeaway {
+    border-left: 5px solid $secondary;
+    padding-left: 1em;
+  }
+  figure {
+    margin: 1.5em 0;
+    img {
+      max-height: none;
+    }
+    a img {
+      cursor: zoom-in;
+    }
+    figcaption {
+      font-size: 1rem;
+    }
+  }
+  .equation {
+    font-family: $font-family-serif;
+    font-size: 1rem;
+    text-align: center;
+    overflow-x: auto;
+    padding: 0.3em 0;
+  }
+  .return-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25em 1em;
+    font-size: 1rem;
+  }
+  a:target {
+    background-color: rgba($warning, 0.2);
+  }
+}
 
 #post {
   padding-bottom: 50px;

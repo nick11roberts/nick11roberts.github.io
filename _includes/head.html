@@ -2,8 +2,8 @@
   {% if page.authors %}
     {%- capture author_names -%}
     {%- for author_key in page.authors -%}
-    {%- assign author = site.data.authors[author_key] -%}
-    {%- if author -%}{{ author.name }}{%- unless forloop.last -%}, {%- endunless -%}{%- endif -%}
+    {%- assign author_name = author_key.name | default: site.data.authors[author_key].name -%}
+    {%- if author_name -%}{{ author_name }}{%- unless forloop.last -%}, {% endunless -%}{%- endif -%}
     {%- endfor -%}
     {%- endcapture -%}
     {% capture title %}{{ page.title }} | {{ author_names | strip }}{% endcapture %}
